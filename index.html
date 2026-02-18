@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #444;
+        color: white;
+        position: absolute;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .celebration {
+        font-size: 24px;
+        color: #ff4d6d;
+        margin-top: 20px;
+        animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>haram, Will You Go Out With Me? 💕</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😒</button>
+    <div id="celebrate" class="hidden celebration">
+        🎉 SHE SAID YESSSS 🎉<br>
+        Best Valentine Ever 💕
+    </div>
+</div>
+
+<script>
+    const container = document.querySelector(".container");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const celebrate = document.getElementById("celebrate");
+
+    // Make sure container is positioning context
+    container.style.position = "relative";
+    noBtn.style.position = "absolute";
+
+    function moveButton() {
+        const containerRect = container.getBoundingClientRect();
+
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+        celebrate.classList.remove("hidden");
+        createConfetti();
+    });
+
+    function createConfetti() {
+        for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement("div");
+            confetti.style.position = "fixed";
+            confetti.style.width = "10px";
+            confetti.style.height = "10px";
+            confetti.style.backgroundColor =
+                `hsl(${Math.random() * 360}, 100%, 50%)`;
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.top = "-10px";
+            confetti.style.borderRadius = "50%";
+            document.body.appendChild(confetti);
+
+            let fall = setInterval(() => {
+                let top = parseInt(confetti.style.top);
+                if (top > window.innerHeight) {
+                    clearInterval(fall);
+                    confetti.remove();
+                } else {
+                    confetti.style.top = top + 5 + "px";
+                }
+            }, 20);
+        }
+    }
+
+    moveButton();
+</script>
+
+
+</body>
+</html>
